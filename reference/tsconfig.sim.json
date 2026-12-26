@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2022"
+    ],
+    "types": [],
+    "noEmit": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "src/sim",
+    "outDir": "dist-sim",
+    "declaration": true
+  },
+  "include": [
+    "src/sim"
+  ]
+}

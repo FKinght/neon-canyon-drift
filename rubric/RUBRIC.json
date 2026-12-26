@@ -1,0 +1,354 @@
+{
+  "title": "霓虹峡谷漂移 · 可观察验收",
+  "version": 1,
+  "maximum": 100,
+  "rule": "每项只能选是或否。全部条件成立得 4 分，否则 0 分。未观察到的人工条件标记待复核，不能预先记为是。完整验收目标为 25 项全是。",
+  "items": [
+    {
+      "id": "B01",
+      "requirement": "R1",
+      "title": "赛道几何",
+      "points": 4,
+      "criterion": "单圈 2.50–2.60 km，高差 >24 m，半径 >45 m，坡角 <0.11 rad，接缝闭合。中心与双侧边线无交叉，非邻近采样间隙 >32 m。",
+      "checks": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "method": "核对 P02、P03 诊断与共享 JSON。"
+    },
+    {
+      "id": "B02",
+      "requirement": "R1",
+      "title": "夜景与方向",
+      "points": 4,
+      "criterion": "实机可见分层岩壁、星空、双色路肩、护栏、发光拱门、棋盘线龙门架和弯道箭头。至少能辨认车轮、玻璃、尾翼、尾灯，车头朝行驶方向。",
+      "checks": [
+        "E02",
+        "E05",
+        "E20"
+      ],
+      "method": "看 01、02、04，并驶过 CP5 后的终点直道。"
+    },
+    {
+      "id": "B03",
+      "requirement": "R2",
+      "title": "固定步长",
+      "points": 4,
+      "criterion": "1/60 s 仿真能在无 DOM 的 Node 进程运行。两次完整输入重放的快照、圈时和幽灵轨迹完全相等。",
+      "checks": [
+        "P01",
+        "P15"
+      ],
+      "method": "直接运行测试，并查阅 dist-sim 的导入边界。"
+    },
+    {
+      "id": "B04",
+      "requirement": "R2",
+      "title": "纵横向输入",
+      "points": 4,
+      "criterion": "两套方向键和 WASD 均可用。3 s 给油 >50 m，单调加速到 63 m/s，制动后倒车不超过 12 m/s，低速转向响应比高速大 ≥25%。",
+      "checks": [
+        "P05",
+        "P06",
+        "E05",
+        "E12",
+        "E14"
+      ],
+      "method": "分别用 W / ↑ 发车，S / ↓ 倒车，双向点按转向。"
+    },
+    {
+      "id": "B05",
+      "requirement": "R3",
+      "title": "漂移阈值",
+      "points": 4,
+      "criterion": "低于 15 m/s、未转向或未按 Shift 时不入漂。38 m/s 时按 Shift 转向 0.4 s，侧滑 >0.25 rad，航向响应 >普通转弯的 1.35 倍。",
+      "checks": [
+        "P07",
+        "E07"
+      ],
+      "method": "对比普通转向和 Shift 转向的 slip、heading。"
+    },
+    {
+      "id": "B06",
+      "requirement": "R3",
+      "title": "侧滑反馈和恢复",
+      "points": 4,
+      "criterion": "起漂后可见车尾偏转、火花和胎痕。松开首步保留 >85% 侧滑，约 1 s 后 <0.01 rad。",
+      "checks": [
+        "P07",
+        "E07",
+        "E20"
+      ],
+      "method": "看 03，实际松开 Shift 和方向键观察回正。"
+    },
+    {
+      "id": "B07",
+      "requirement": "R4",
+      "title": "氮气收支",
+      "points": 4,
+      "criterion": "初始为 0，单独漂移时每秒 +24，首次过门 +18，喷射时每秒 −30，始终在 0–100 内。重复过门不重复发奖。",
+      "checks": [
+        "P07",
+        "P08",
+        "P10",
+        "P11",
+        "P17",
+        "E07",
+        "E13"
+      ],
+      "method": "观察 charge 和进度条，倒车再过已计入的门。"
+    },
+    {
+      "id": "B08",
+      "requirement": "R4",
+      "title": "喷射增速",
+      "points": 4,
+      "criterion": "满罐 40 m/s 起喷 1 s 比普通给油快 >10 m/s，3 s 时在 (75,83] m/s。能看到尾焰和氮气徽标，耗尽停止。",
+      "checks": [
+        "P08",
+        "E08"
+      ],
+      "method": "看 03 并实际按住再松开 Space。"
+    },
+    {
+      "id": "B09",
+      "requirement": "R5",
+      "title": "目标门提示",
+      "points": 4,
+      "criterion": "只设 CP0–CP5。场景目标门脉冲发亮，小地图黄框和 HUD 同步指向该门，距离随接近减小。",
+      "checks": [
+        "P01",
+        "E05",
+        "E13",
+        "E15"
+      ],
+      "method": "驶近 CP1，观察目标变为 CP2。"
+    },
+    {
+      "id": "B10",
+      "requirement": "R5",
+      "title": "计圈防跳过",
+      "points": 4,
+      "criterion": "倒车、逆行、漏门和重复过门不能多计进度。只有 [1,2,3,4,5,0] 重复三次后完赛。",
+      "checks": [
+        "P10",
+        "P11",
+        "P13",
+        "E14",
+        "E15"
+      ],
+      "method": "核对反例与浏览器 visits 数组，必须恰有 18 次。"
+    },
+    {
+      "id": "B11",
+      "requirement": "R6",
+      "title": "分圈和结算",
+      "points": 4,
+      "criterion": "结算含三个独立圈时及最快标记，三圈和与用时误差 ≤1 ms，完赛不再累计时间。",
+      "checks": [
+        "P13",
+        "E15",
+        "E16"
+      ],
+      "method": "对照 splits、total 和画面分段。"
+    },
+    {
+      "id": "B12",
+      "requirement": "R6",
+      "title": "三维幽灵",
+      "points": 4,
+      "criterion": "最佳圈记录具有递增时间戳，按圈时插值，复位处无穿场飞行。追赶时可见半透明青色 3D 车和地图点，幽灵不碰撞。",
+      "checks": [
+        "P14",
+        "P16",
+        "E16"
+      ],
+      "method": "次圈留出车距，检查车影、地图与通过时的碰撞数。"
+    },
+    {
+      "id": "B13",
+      "requirement": "R6",
+      "title": "持久化",
+      "points": 4,
+      "criterion": "刷新同源页面保留最快圈、轨迹样本数和最佳总成绩，更慢圈不能覆盖纪录。",
+      "checks": [
+        "P14",
+        "P16",
+        "E17",
+        "E18"
+      ],
+      "method": "刷新并重开，对照 bestLap、bestTotal、ghostSamples。"
+    },
+    {
+      "id": "B14",
+      "requirement": "R7",
+      "title": "碰撞约束",
+      "points": 4,
+      "criterion": "向两侧撞击后速度均低于撞前 70%，出现火花或红色反馈，车身不穿栏。贴墙 15 s 再反打 0.75 s 后偏移 <5 m。",
+      "checks": [
+        "P09",
+        "P17",
+        "E09",
+        "E15"
+      ],
+      "method": "双向撞墙观察降速，反打后能回到可驾驶区域。"
+    },
+    {
+      "id": "B15",
+      "requirement": "R8",
+      "title": "追尾视角",
+      "points": 4,
+      "criterion": "随速增大 FOV，喷射 0.16 s 增加 >2°。漂移横移、撞击微震可见，视点横向绝对值 ≤7 m，离地 >1.8 m。",
+      "checks": [
+        "E06",
+        "E08",
+        "E09",
+        "E15"
+      ],
+      "method": "观察入弯、碰撞和复位，并查相机极值。"
+    },
+    {
+      "id": "B16",
+      "requirement": "R9",
+      "title": "本地图形",
+      "points": 4,
+      "criterion": "路面、路肩、横幅、岩壁、星空由 Canvas 生成。无外链贴图、CDN、付费资源、远程字体或外域网络请求。",
+      "checks": [
+        "E02",
+        "E06",
+        "E21",
+        "A02"
+      ],
+      "method": "检查 paint.ts、circuit.ts、canyon.ts 和浏览器请求记录。"
+    },
+    {
+      "id": "B17",
+      "requirement": "R9",
+      "title": "合成音效",
+      "points": 4,
+      "criterion": "七类反馈都有 Web Audio 合成路径，M 可开关，音频和存储被拒绝时仍能进入比赛并前进 >50 m。",
+      "checks": [
+        "E03",
+        "E19",
+        "E21"
+      ],
+      "method": "有声环境依次听倒计时、引擎、漂移、喷射、过门、撞墙、完赛，核对静音。"
+    },
+    {
+      "id": "B18",
+      "requirement": "R10",
+      "title": "仪表与徽标",
+      "points": 4,
+      "criterion": "HUD 含速度、圈数、过门进度、目标距离、总/当前/最快时间和氮气数值与条。速度按 m/s × 3.6 取整，时间到毫秒。徽标按漂移和喷射状态独立显隐。",
+      "checks": [
+        "E05",
+        "E07",
+        "E08",
+        "E13"
+      ],
+      "method": "看 02、03，比较 getState() 的速度与计时。"
+    },
+    {
+      "id": "B19",
+      "requirement": "R10",
+      "title": "实时小地图",
+      "points": 4,
+      "criterion": "右下可见闭合轮廓、6 个门位、玩家箭头和可用幽灵点，转向时箭头旋转。16:9 和 4:3 均不挡车和前路。",
+      "checks": [
+        "E05",
+        "E16",
+        "E20"
+      ],
+      "method": "以 1600×900 和 1024×768 各跑一个弯道，次圈看双点。"
+    },
+    {
+      "id": "B20",
+      "requirement": "R11",
+      "title": "起跑与重开",
+      "points": 4,
+      "criterion": "点开始或 Enter 均可发车。3、2、1 各 60 步，GO 前车辆与计时为零。完赛按 Enter 回到新倒计时，保留纪录。",
+      "checks": [
+        "P04",
+        "P13",
+        "E04",
+        "E17",
+        "E19"
+      ],
+      "method": "倒计时按住 W，完赛重新挑战。"
+    },
+    {
+      "id": "B21",
+      "requirement": "R11",
+      "title": "暂停和复位",
+      "points": 4,
+      "criterion": "Esc 暂停时所有比赛字段冻结，再按后继续。R 回到最近有效门中心，速度归零，进度和氮气不变，增加 2 s。",
+      "checks": [
+        "P12",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "method": "暂停期间按 R 和刹车，恢复后在 CP1 之后复位。"
+    },
+    {
+      "id": "B22",
+      "requirement": "R12",
+      "title": "观测与兼容",
+      "points": 4,
+      "criterion": "只读接口只暴露 getState()，修改快照不能改比赛。SwiftShader 下实际像素比 ≤2，console.error、pageerror 均为零。",
+      "checks": [
+        "P14",
+        "E00",
+        "E01",
+        "E19",
+        "E21"
+      ],
+      "method": "检查报告的 renderer、dpr 与错误数组。"
+    },
+    {
+      "id": "B23",
+      "requirement": "R12",
+      "title": "有效实机画面",
+      "points": 4,
+      "criterion": "菜单和行驶两帧各自灰度均值 >18、方差 >350、熵 >4 bit、亮度 >12 占比 >70%。两帧亮度差 ≥8 占比 >8%，4 张高清 PNG 哈希匹配。",
+      "checks": [
+        "E02",
+        "E06",
+        "E20",
+        "A04"
+      ],
+      "method": "核对屏蔽 HUD 的采样数据和 01–04 原图。"
+    },
+    {
+      "id": "B24",
+      "requirement": "R12",
+      "title": "工程可复现",
+      "points": 4,
+      "criterion": "两工程锁定依赖且构建成功。物理 17/17 与参考 E2E 22/22 通过，起始工程成功渲染后在 E01 失败并返回 1，留有清洁目录日志。",
+      "checks": [
+        "A01",
+        "A03",
+        "A04",
+        "P01",
+        "E00",
+        "E01"
+      ],
+      "method": "依复现命令核对日志和两个报告，环境错误不算负例通过。"
+    },
+    {
+      "id": "B25",
+      "requirement": "R12",
+      "title": "来源与授权",
+      "points": 4,
+      "criterion": "逐目录说明原创、AI 辅助、第三方与本机生成证据，明确训练、评测、改写权。MIT 正文齐全，全部 npm 版本和 SPDX 与锁文件一致，无凭证、隐私和生产数据。",
+      "checks": [
+        "A01",
+        "A02",
+        "A05"
+      ],
+      "method": "对照 RIGHTS_AND_PROVENANCE、LICENSES、三个锁文件及提交内容。"
+    }
+  ]
+}
