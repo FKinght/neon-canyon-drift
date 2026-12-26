@@ -1,0 +1,64 @@
+{
+  "target": "starter",
+  "status": "FAIL",
+  "started": "2026-12-26T14:34:26.004Z",
+  "node": "v24.22.1",
+  "flags": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--disable-background-timer-throttling"
+  ],
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "clock": "Playwright fixed clock + real-time smoke",
+  "assertions": [
+    {
+      "id": "E00",
+      "name": "WebGL2 canvas is mounted",
+      "status": "PASS",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": false,
+        "menu": false
+      }
+    },
+    {
+      "id": "E01",
+      "name": "read-only getState() and interactive menu",
+      "status": "FAIL",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": false,
+        "menu": false
+      }
+    },
+    {
+      "id": "E21",
+      "name": "zero console.error, pageerror and external requests",
+      "status": "PASS",
+      "data": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "external": 0
+      }
+    }
+  ],
+  "screenshots": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "browser": "Chrome 159.0.8154.113",
+  "error": "E01 read-only getState() and interactive menu",
+  "finished": "2026-12-26T14:34:27.456Z"
+}

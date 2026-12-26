@@ -1,0 +1,337 @@
+{
+  "target": "reference",
+  "status": "PASS",
+  "started": "2026-12-26T14:32:28.209Z",
+  "node": "v24.22.1",
+  "flags": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--disable-background-timer-throttling"
+  ],
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "clock": "Playwright fixed clock + real-time smoke",
+  "assertions": [
+    {
+      "id": "E00",
+      "name": "WebGL2 canvas is mounted",
+      "status": "PASS",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": true,
+        "menu": true
+      }
+    },
+    {
+      "id": "E01",
+      "name": "read-only getState() and interactive menu",
+      "status": "PASS",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": true,
+        "menu": true
+      }
+    },
+    {
+      "id": "E02",
+      "name": "nonblack, detailed WebGL frame and unique DOM ids",
+      "status": "PASS",
+      "data": {
+        "mean": 59.96375,
+        "variance": 1916.0250748263893,
+        "entropy": 6.765665793941372,
+        "nonblack": 0.99375
+      }
+    },
+    {
+      "id": "E03",
+      "name": "M mute/unmute and Q high quality",
+      "status": "PASS",
+      "data": {
+        "audio": "running",
+        "pixelRatio": 1
+      }
+    },
+    {
+      "id": "E04",
+      "name": "3-2-1-GO locks held throttle until racing",
+      "status": "PASS",
+      "data": {
+        "counts": [
+          "3",
+          "2",
+          "1",
+          "1",
+          "GO"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "name": "W moves >50 m, live km/h and increasing HUD timers, route and badges",
+      "status": "PASS",
+      "data": {
+        "distance": 58.57621607160391,
+        "t0": 0.8,
+        "t1": 2.8,
+        "speed": 143,
+        "map": {
+          "white": 10241,
+          "yellow": 2010
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "name": "detailed racing pixels and motion between rendered frames",
+      "status": "PASS",
+      "data": {
+        "frames": [
+          {
+            "mean": 54.83833333333333,
+            "variance": 1457.4127527777778,
+            "entropy": 6.349954965599584,
+            "nonblack": 0.9983333333333333
+          },
+          {
+            "mean": 56.140625,
+            "variance": 1428.2020996093752,
+            "entropy": 6.2838816009813,
+            "nonblack": 0.9986111111111111
+          }
+        ],
+        "changedAtLeast8": 0.4845833333333333,
+        "fov": [
+          54.11419326469195,
+          58.016896763303265
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "name": "Shift+D builds slip and charge; drift badge shown",
+      "status": "PASS",
+      "data": {
+        "slip": 0.3391849702219916,
+        "charge": 10.400000000000004,
+        "offset": 2.1615220116328624
+      }
+    },
+    {
+      "id": "E08",
+      "name": "Space accelerates, spends fuel, widens FOV and shows both badges",
+      "status": "PASS",
+      "data": {
+        "speed": [
+          42.322397621600146,
+          45.73738769765252
+        ],
+        "charge": [
+          10.400000000000004,
+          5.400000000000004
+        ],
+        "fov": [
+          58.36852260041729,
+          63.99839898057107
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "name": "rail impact slows car, confines body and camera",
+      "status": "PASS",
+      "data": {
+        "speed": 28.290503856462554,
+        "hits": 1,
+        "maxOffset": 7.615172169678442,
+        "maxCamera": 6.91,
+        "minHeight": 2.259531721519759
+      }
+    },
+    {
+      "id": "E10",
+      "name": "R resets to CP0 without awarding progress",
+      "status": "PASS",
+      "data": {
+        "total": 6.4
+      }
+    },
+    {
+      "id": "E11",
+      "name": "Esc truly freezes time, pose, energy, inputs and R",
+      "status": "PASS",
+      "data": {
+        "distance": 355.94106518225584,
+        "time": 14.4
+      }
+    },
+    {
+      "id": "E12",
+      "name": "Esc resumes racing and ArrowUp moves",
+      "status": "PASS",
+      "data": {
+        "time": 14.6,
+        "distance": 368.210666627865
+      }
+    },
+    {
+      "id": "E13",
+      "name": "CP1 bonus, CP2 target and reset preserve progress",
+      "status": "PASS",
+      "data": {
+        "gate": 398.4593899847919,
+        "charge": 29.000000000000007,
+        "afterReset": 398.4593899847919,
+        "target": 2
+      }
+    },
+    {
+      "id": "E14",
+      "name": "ArrowDown reverses with warning and no extra checkpoint",
+      "status": "PASS",
+      "data": {
+        "speed": -8.72989318443882,
+        "passed": 1
+      }
+    },
+    {
+      "id": "E15",
+      "name": "three driven laps, ordered gates, safe camera and finish splits",
+      "status": "PASS",
+      "data": {
+        "visits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ],
+        "laps": [
+          57.28986554669308,
+          40.850245620776406,
+          40.89244417730697
+        ],
+        "total": 139.03255534477645,
+        "maxOffset": 7.615172169678442,
+        "maxCamera": 6.91,
+        "minHeight": 2.200786781851512,
+        "frames": 702
+      }
+    },
+    {
+      "id": "E16",
+      "name": "visible 3D ghost, map legend and fastest split selected",
+      "status": "PASS",
+      "data": {
+        "sawGhost": true,
+        "best": 40.850245620776406,
+        "samples": 411
+      }
+    },
+    {
+      "id": "E17",
+      "name": "Enter restarts a new countdown without erasing records",
+      "status": "PASS",
+      "data": {}
+    },
+    {
+      "id": "E18",
+      "name": "persistent PB and replay survive reload",
+      "status": "PASS",
+      "data": {
+        "best": 40.850245620776406,
+        "total": 139.03255534477645,
+        "samples": 411
+      }
+    },
+    {
+      "id": "E19",
+      "name": "wall-clock Enter/W run with audio and storage denied; DPR 3 clamped",
+      "status": "PASS",
+      "data": {
+        "dpr": [
+          2,
+          1.6035674514745464
+        ],
+        "wallSeconds": 5.90663870000001,
+        "distance": 50.23586805434785,
+        "frames": 42
+      }
+    },
+    {
+      "id": "E20",
+      "name": "four high-resolution PNGs",
+      "status": "PASS",
+      "data": {}
+    },
+    {
+      "id": "E21",
+      "name": "zero console.error, pageerror and external requests",
+      "status": "PASS",
+      "data": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "external": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01_menu.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 1045106,
+      "sha256": "09dccd014ac0c3ae4eaaa7204ba4fb9d9b0af44ccaac5348bfda023cde51956c"
+    },
+    {
+      "file": "screenshots/02_racing_straight.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 1294530,
+      "sha256": "4c5de89385749062340f1825a74e5ab22704bf62178cce4ed17c74c9171cf243"
+    },
+    {
+      "file": "screenshots/03_drift_nitro.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 1423772,
+      "sha256": "6aa88ccdac29083fdb64073d9c2bdaf3c82ac6d66412d0046be84f3a470cc683"
+    },
+    {
+      "file": "screenshots/04_pause_or_hud.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 1154132,
+      "sha256": "7a64556496d17898ffd1622ae67c911ef9af116a6fd770f5b13cb611ab30d6f4"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "browser": "Chrome 159.0.8154.113",
+  "finished": "2026-12-26T14:34:25.715Z"
+}
